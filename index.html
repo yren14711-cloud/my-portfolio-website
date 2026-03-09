@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张小明 · 个人作品集</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', 'ui-sans-serif', 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f6f5ff',
+              100: '#ece9ff',
+              200: '#d7d0ff',
+              300: '#b9aaff',
+              400: '#9a80ff',
+              500: '#7d5bff',
+              600: '#6841e6',
+              700: '#5434b4',
+              800: '#42298b',
+              900: '#2b1a59',
+            },
+          },
+          backgroundImage: {
+            'gradient-soft': 'radial-gradient(circle at 0% 0%, rgba(148, 163, 253, 0.35), transparent 55%), radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.35), transparent 55%)',
+          },
+          boxShadow: {
+            'soft-xl': '0 24px 60px rgba(15, 23, 42, 0.35)',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: 0 },
+              '100%': { opacity: 1 },
+            },
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'fade-in': 'fadeIn 1s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 平滑显示类 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 bg-gradient-soft text-slate-50 font-sans antialiased">
+  <!-- 整体背景叠加一个轻雾层 -->
+  <div class="fixed inset-0 pointer-events-none opacity-60 mix-blend-soft-light"></div>
+
+  <div class="relative min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="sticky top-0 z-30 border-b border-white/5 bg-slate-950/70 backdrop-blur-xl">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <!-- 左侧 Logo -->
+        <a href="#home" class="flex items-center gap-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-tr from-brand-400 to-brand-200 text-slate-950 font-semibold shadow-lg shadow-brand-500/40">
+            XM
+          </div>
+          <div class="hidden text-sm font-medium text-slate-200 sm:block">
+            张小明 · 前端开发者
+          </div>
+        </a>
+
+        <!-- 右侧菜单 + 暗黑切换 -->
+        <div class="flex items-center gap-3">
+          <!-- 桌面菜单 -->
+          <div class="hidden items-center gap-6 text-sm font-medium text-slate-100/80 sm:flex">
+            <a href="#home" class="hover:text-brand-300 transition-colors">Home</a>
+            <a href="#about" class="hover:text-brand-300 transition-colors">关于</a>
+            <a href="#projects" class="hover:text-brand-300 transition-colors">项目</a>
+            <a href="#contact" class="hover:text-brand-300 transition-colors">联系</a>
+          </div>
+
+          <!-- 暗黑模式切换 -->
+          <button
+            id="theme-toggle"
+            class="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900/70 text-amber-300 shadow-md shadow-slate-900/70 transition hover:border-brand-300/60 hover:text-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300/70"
+            aria-label="切换深浅色模式"
+          >
+            <!-- 太阳图标 -->
+            <svg id="icon-sun" class="h-5 w-5 transition duration-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <circle cx="12" cy="12" r="4" stroke-width="1.5" />
+              <path stroke-linecap="round" stroke-width="1.5" d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.99 17.99l1.79 1.79M2.5 12H5m14 0h2.5M4.22 19.78l1.77-1.77M17.99 6.01l1.79-1.79" />
+            </svg>
+            <!-- 月亮图标 -->
+            <svg id="icon-moon" class="pointer-events-none absolute h-5 w-5 opacity-0 transition duration-300" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M21 11.26A8.25 8.25 0 0 1 12.74 3 6.75 6.75 0 1 0 21 11.26Z"
+              />
+            </svg>
+          </button>
+
+          <!-- 手机端汉堡菜单按钮 -->
+          <button
+            id="mobile-menu-button"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900/70 text-slate-100 shadow-md shadow-slate-900/70 transition hover:border-brand-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300/70 sm:hidden"
+            aria-label="打开导航菜单"
+          >
+            <svg id="icon-menu" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-width="1.7" d="M4 6.25h16M4 12h16M4 17.75h10" />
+            </svg>
+            <svg id="icon-close" class="hidden h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-width="1.7" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 手机端下拉菜单 -->
+      <div id="mobile-menu" class="hidden border-t border-white/5 bg-slate-950/90 backdrop-blur-xl sm:hidden">
+        <div class="mx-auto flex max-w-6xl flex-col space-y-1 px-4 py-3 text-sm font-medium text-slate-100/90">
+          <a href="#home" class="rounded-lg px-3 py-2 hover:bg-white/5">Home</a>
+          <a href="#about" class="rounded-lg px-3 py-2 hover:bg-white/5">关于</a>
+          <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-white/5">项目</a>
+          <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-white/5">联系</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pt-16">
+      <!-- 英雄区 -->
+      <section id="home" class="flex flex-col-reverse items-center gap-10 pt-10 lg:flex-row lg:items-stretch">
+        <!-- 左侧文字 -->
+        <div class="reveal flex-1 space-y-7 rounded-3xl bg-slate-900/50 p-7 shadow-soft-xl ring-1 ring-white/10 backdrop-blur-2xl lg:p-10">
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-3 py-1 text-xs font-medium text-slate-200/80 shadow-sm shadow-slate-900/80">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            正在寻找新的前端机会
+          </p>
+
+          <div>
+            <h1 class="text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl">
+              张小明
+            </h1>
+            <p class="mt-3 text-lg font-medium text-brand-200 sm:text-xl">
+              前端开发者 &amp; UI 设计师
+            </p>
+          </div>
+
+          <p class="max-w-xl text-sm leading-relaxed text-slate-200/80 sm:text-base">
+            关注用户体验与细节设计，喜欢用现代 Web 技术打造流畅、精致、可维护的产品界面。
+            熟悉 React / Vue / Tailwind CSS 等前端技术栈，也热爱探索交互动效与设计系统。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-500 to-brand-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-brand-600/50 transition hover:shadow-brand-500/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            >
+              查看项目
+              <svg class="ml-1 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+                <path stroke-linecap="round" stroke-width="1.7" d="M5 10h8.5M9.5 5.5 13.5 9.5 9.5 13.5" />
+              </svg>
+            </a>
+
+            <div class="flex items-center gap-3 text-xs text-slate-300/80 sm:text-sm">
+              <div class="flex -space-x-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-800/90 text-[10px] font-semibold shadow-sm shadow-slate-900/80">UI</span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-800/90 text-[10px] font-semibold shadow-sm shadow-slate-900/80">FE</span>
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-800/90 text-[10px] font-semibold shadow-sm shadow-slate-900/80">UX</span>
+              </div>
+              <span class="text-slate-400">打造细节驱动的 Web 体验</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧头像 / 卡片 -->
+        <div class="reveal flex-1 lg:flex lg:items-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- 背景彩色光晕 -->
+            <div class="pointer-events-none absolute -inset-10 -z-10 bg-gradient-to-tr from-brand-500/40 via-purple-500/30 to-sky-400/30 blur-3xl" aria-hidden="true"></div>
+
+            <!-- 玻璃态卡片 -->
+            <div class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-6 shadow-soft-xl backdrop-blur-2xl">
+              <div class="mb-6 flex items-center justify-between">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.18em] text-slate-400">PROFILE</p>
+                  <p class="mt-1 text-sm font-medium text-slate-50">Frontend · UI Design</p>
+                </div>
+                <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-400/30">
+                  可远程 / 深圳
+                </span>
+              </div>
+
+              <div class="mb-6 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-brand-300/15 via-slate-900/90 to-slate-900/95">
+                <div class="flex h-full flex-col justify-between p-4">
+                  <div class="flex items-center justify-between text-xs text-slate-300/85">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                      在线
+                    </div>
+                    <span>Dribbble / GitHub / Behance</span>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-slate-400/90">PORTFOLIO 2026</p>
+                    <p class="mt-1 text-lg font-semibold text-slate-50">精致界面 · 流畅交互</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-[11px] text-slate-200/90">
+                <div class="rounded-2xl bg-slate-900/70 p-3 ring-1 ring-white/5">
+                  <p class="text-[10px] font-medium text-slate-400">经验</p>
+                  <p class="mt-1 text-sm font-semibold">3+ 年</p>
+                  <p class="mt-0.5 text-[10px] text-slate-400">Web / 移动端</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/70 p-3 ring-1 ring-white/5">
+                  <p class="text-[10px] font-medium text-slate-400">专长</p>
+                  <p class="mt-1 text-sm font-semibold">设计系统</p>
+                  <p class="mt-0.5 text-[10px] text-slate-400">组件库 / 规范</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/70 p-3 ring-1 ring-white/5">
+                  <p class="text-[10px] font-medium text-slate-400">栈</p>
+                  <p class="mt-1 text-sm font-semibold">React · Vue</p>
+                  <p class="mt-0.5 text-[10px] text-slate-400">Tailwind · TS</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于我 -->
+      <section id="about" class="mt-20 scroll-mt-24">
+        <div class="reveal">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                关于我
+              </h2>
+              <p class="mt-2 text-sm text-slate-300/90 sm:text-base">
+                将复杂问题拆解成清晰体验，用代码与设计讲故事。
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-3">
+            <!-- 简介 -->
+            <div class="md:col-span-2 rounded-3xl bg-slate-900/60 p-6 ring-1 ring-white/10 backdrop-blur-xl">
+              <p class="text-sm leading-relaxed text-slate-200/90 sm:text-[15px]">
+                我是张小明，一名偏重交互与视觉的前端工程师，喜欢从 0 到 1 打磨产品体验。从信息架构、交互流程到组件实现，
+                都希望在保证性能与可维护性的同时，让界面更「有灵魂」。<br /><br />
+                目前主要使用 React / Next.js / Tailwind CSS 构建中后台和营销站点，也会配合 Figma 完成 UI 设计与设计系统搭建。
+                对代码质量、动画细节、响应式适配和可访问性都有持续关注。
+              </p>
+            </div>
+
+            <!-- 重点能力 -->
+            <div class="space-y-3 rounded-3xl bg-slate-900/60 p-6 ring-1 ring-white/10 backdrop-blur-xl">
+              <h3 class="text-sm font-semibold text-slate-100">我能帮你做什么</h3>
+              <ul class="space-y-1.5 text-sm text-slate-300/90">
+                <li>· 营销落地页 / 品牌官网</li>
+                <li>· 中后台产品界面与组件</li>
+                <li>· 设计系统与组件库搭建</li>
+                <li>· 动效与微交互设计实现</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 技能标签云 -->
+          <div class="mt-6 rounded-3xl bg-slate-900/60 p-6 ring-1 ring-white/10 backdrop-blur-xl">
+            <h3 class="text-sm font-semibold text-slate-100 sm:text-base">
+              技能标签
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">
+              <!-- 可视化分组 -->
+              <span class="rounded-full bg-brand-500/15 px-3 py-1 text-brand-200 ring-1 ring-brand-400/40">
+                JavaScript / TypeScript
+              </span>
+              <span class="rounded-full bg-brand-500/15 px-3 py-1 text-brand-200 ring-1 ring-brand-400/40">
+                React / Next.js
+              </span>
+              <span class="rounded-full bg-brand-500/15 px-3 py-1 text-brand-200 ring-1 ring-brand-400/40">
+                Vue 3 / Vite
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                Tailwind CSS
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                UI 设计 · Figma
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                响应式 / 自适应布局
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                组件化与设计系统
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                Web 动画 / 微交互
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                性能优化
+              </span>
+              <span class="rounded-full bg-slate-800/70 px-3 py-1 text-slate-200 ring-1 ring-white/10">
+                Git / GitHub 协作
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 项目展示 -->
+      <section id="projects" class="mt-20 scroll-mt-24">
+        <div class="reveal">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                项目展示
+              </h2>
+              <p class="mt-2 text-sm text-slate-300/90 sm:text-base">
+                精选 3 个不同类型的项目，展示从设计到实现的完整能力链路。
+              </p>
+            </div>
+          </div>
+
+          <!-- 卡片网格 -->
+          <div class="mt-8 grid gap-6 md:grid-cols-3">
+            <!-- 项目 1 -->
+            <article class="group overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-soft-xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_80px_rgba(15,23,42,0.8)]">
+              <div class="relative overflow-hidden">
+                <div class="aspect-[4/3] bg-gradient-to-br from-brand-300/30 via-purple-500/25 to-slate-900/80">
+                  <div class="flex h-full flex-col justify-between p-4">
+                    <div class="flex items-center justify-between text-[11px] text-slate-100/90">
+                      <span class="rounded-full bg-slate-900/70 px-2 py-1 shadow-sm shadow-slate-900/80">
+                        Landing Page
+                      </span>
+                      <span class="text-slate-200/80">2025</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-50 sm:text-base">
+                      SaaS 产品营销落地页
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex h-full flex-col justify-between space-y-3 p-5">
+                <div>
+                  <h3 class="text-base font-semibold text-slate-50">
+                    极简渐变风 SaaS 官网
+                  </h3>
+                  <p class="mt-2 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
+                    为一款协作工具设计并实现的营销落地页，从信息架构、视觉风格到动画节奏做了系统设计，
+                    使用 React + Tailwind CSS + Framer Motion 构建。
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      React
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      Tailwind CSS
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      动效设计
+                    </span>
+                  </div>
+                  <a
+                    href="https://github.com/your-username/saas-landing"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center text-[11px] font-medium text-brand-200 hover:text-brand-100"
+                  >
+                    GitHub
+                    <svg class="ml-1 h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-width="1.7" d="M5 10h8.5M9.5 5.5 13.5 9.5 9.5 13.5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 项目 2 -->
+            <article class="group overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-soft-xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_80px_rgba(15,23,42,0.8)]">
+              <div class="relative overflow-hidden">
+                <div class="aspect-[4/3] bg-gradient-to-br from-sky-300/35 via-brand-400/20 to-slate-900/80">
+                  <div class="flex h-full flex-col justify-between p-4">
+                    <div class="flex items-center justify-between text-[11px] text-slate-100/90">
+                      <span class="rounded-full bg-slate-900/70 px-2 py-1 shadow-sm shadow-slate-900/80">
+                        Dashboard
+                      </span>
+                      <span class="text-slate-200/80">2024</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-50 sm:text-base">
+                      数据可视化管理后台
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex h-full flex-col justify-between space-y-3 p-5">
+                <div>
+                  <h3 class="text-base font-semibold text-slate-50">
+                    交互友好的分析仪表盘
+                  </h3>
+                  <p class="mt-2 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
+                    为内部运营团队设计的一套数据看板，包含多种图表、筛选器与表格交互，注重信息层级与可达性，
+                    使用 Vue 3 + ECharts 实现。
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      Vue 3
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      ECharts
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      组件化
+                    </span>
+                  </div>
+                  <a
+                    href="https://github.com/your-username/analytics-dashboard"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center text-[11px] font-medium text-brand-200 hover:text-brand-100"
+                  >
+                    GitHub
+                    <svg class="ml-1 h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-width="1.7" d="M5 10h8.5M9.5 5.5 13.5 9.5 9.5 13.5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 项目 3 -->
+            <article class="group overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 shadow-soft-xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_80px_rgba(15,23,42,0.8)]">
+              <div class="relative overflow-hidden">
+                <div class="aspect-[4/3] bg-gradient-to-br from-fuchsia-300/30 via-brand-500/25 to-slate-900/80">
+                  <div class="flex h-full flex-col justify-between p-4">
+                    <div class="flex items-center justify-between text-[11px] text-slate-100/90">
+                      <span class="rounded-full bg-slate-900/70 px-2 py-1 shadow-sm shadow-slate-900/80">
+                        Design System
+                      </span>
+                      <span class="text-slate-200/80">2023</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-50 sm:text-base">
+                      组件库与设计规范
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex h-full flex-col justify-between space-y-3 p-5">
+                <div>
+                  <h3 class="text-base font-semibold text-slate-50">
+                    B2B 产品设计系统
+                  </h3>
+                  <p class="mt-2 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
+                    为一款 B2B SaaS 产品搭建的设计系统与前端组件库，涵盖配色、排版、栅格、组件状态与交互规范，
+                    使用 Storybook 进行组件文档化与联调。
+                  </p>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      Design System
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      Storybook
+                    </span>
+                    <span class="rounded-full bg-slate-800/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10">
+                      UI 规范
+                    </span>
+                  </div>
+                  <a
+                    href="https://github.com/your-username/design-system"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center text-[11px] font-medium text-brand-200 hover:text-brand-100"
+                  >
+                    GitHub
+                    <svg class="ml-1 h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-width="1.7" d="M5 10h8.5M9.5 5.5 13.5 9.5 9.5 13.5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 联系表单 -->
+      <section id="contact" class="mt-20 scroll-mt-24">
+        <div class="reveal">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
+                联系我
+              </h2>
+              <p class="mt-2 text-sm text-slate-300/90 sm:text-base">
+                欢迎聊聊你的想法或项目需求，一起把它变成有质感的产品。
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <!-- 表单 -->
+            <div class="rounded-3xl bg-slate-900/60 p-6 ring-1 ring-white/10 backdrop-blur-xl">
+              <form id="contact-form" class="space-y-4">
+                <div>
+                  <label for="name" class="block text-xs font-medium text-slate-200/90 sm:text-sm">
+                    姓名
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="请输入你的姓名"
+                    class="mt-1.5 w-full rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-300/60"
+                  />
+                </div>
+
+                <div>
+                  <label for="email" class="block text-xs font-medium text-slate-200/90 sm:text-sm">
+                    邮箱
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    class="mt-1.5 w-full rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-300/60"
+                  />
+                </div>
+
+                <div>
+                  <label for="message" class="block text-xs font-medium text-slate-200/90 sm:text-sm">
+                    留言
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="请简单描述一下你的项目或合作想法..."
+                    class="mt-1.5 w-full rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-300/60"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-500 via-brand-400 to-brand-300 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-brand-700/60 transition hover:shadow-brand-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto"
+                >
+                  发送消息
+                </button>
+              </form>
+
+              <!-- 成功提示 -->
+              <div
+                id="success-alert"
+                class="mt-4 hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100"
+              >
+                <div class="flex items-start gap-2">
+                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-width="1.7" d="M5.5 10.5 8.5 13.5 14.5 6.5" />
+                  </svg>
+                  <p>
+                    消息已成功发送！目前这是一个示例表单，你可以在接入后端或第三方服务后真正接收邮件。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 小贴士 / 侧边信息 -->
+            <aside class="flex flex-col justify-between rounded-3xl bg-slate-900/60 p-6 ring-1 ring-white/10 backdrop-blur-xl">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-100 sm:text-base">
+                  项目合作小提示
+                </h3>
+                <p class="mt-3 text-xs leading-relaxed text-slate-300/90 sm:text-sm">
+                  如果可以的话，联系时可以简单带上：
+                </p>
+                <ul class="mt-2 space-y-1.5 text-xs text-slate-300/90 sm:text-sm">
+                  <li>· 项目类型（官网 / 后台 / 活动页等）</li>
+                  <li>· 大致时间与预算范围</li>
+                  <li>· 是否有现成设计稿或品牌规范</li>
+                  <li>· 期望的上线时间节点</li>
+                </ul>
+              </div>
+
+              <div class="mt-5 border-t border-white/5 pt-4 text-xs text-slate-400">
+                <p>也可以通过邮箱直接联系：</p>
+                <p class="mt-1 font-medium text-slate-100">
+                  your-email@example.com
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="border-t border-white/5 bg-slate-950/80 py-6 text-xs text-slate-500 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
+        <p>© 2026 张小明. 保留所有权利。</p>
+        <p class="flex items-center gap-3">
+          <span class="hidden sm:inline">Made with Tailwind CSS</span>
+          <span class="inline-flex h-1 w-1 rounded-full bg-slate-500"></span>
+          <span>基于纯静态页面部署</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 交互脚本 -->
+  <script>
+    // ======== 主题切换（暗黑模式） ========
+    (function () {
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+
+      // 根据主题更新图标
+      function syncThemeIcons() {
+        const isDark = root.classList.contains('dark');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+        if (!iconSun || !iconMoon) return;
+        if (isDark) {
+          iconSun.style.opacity = '0';
+          iconSun.style.transform = 'scale(0.8) rotate(-20deg)';
+          iconMoon.style.opacity = '1';
+          iconMoon.style.transform = 'scale(1) rotate(0deg)';
+        } else {
+          iconSun.style.opacity = '1';
+          iconSun.style.transform = 'scale(1) rotate(0deg)';
+          iconMoon.style.opacity = '0';
+          iconMoon.style.transform = 'scale(0.8) rotate(20deg)';
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', syncThemeIcons);
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        syncThemeIcons();
+      });
+    })();
+
+    // ======== 手机端汉堡菜单 ========
+    (function () {
+      const btn = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      if (!btn || !menu) return;
+
+      function toggleMenu() {
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) {
+          menu.classList.add('hidden');
+          iconMenu?.classList.remove('hidden');
+          iconClose?.classList.add('hidden');
+        } else {
+          menu.classList.remove('hidden');
+          iconMenu?.classList.add('hidden');
+          iconClose?.classList.remove('hidden');
+        }
+      }
+
+      btn.addEventListener('click', toggleMenu);
+
+      // 点击菜单项后自动收起
+      menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 640) {
+            toggleMenu();
+          }
+        });
+      });
+    })();
+
+    // ======== 淡入动画（滚动触发） ========
+    (function () {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('revealed'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+        }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+
+    // ======== 联系表单提交反馈 ========
+    (function () {
+      const form = document.getElementById('contact-form');
+      const alertBox = document.getElementById('success-alert');
+
+      if (!form || !alertBox) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // 简单校验通过即可弹出成功提示
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('animate-fade-in-up');
+        // 清空表单
+        form.reset();
+        // 3 秒后自动淡出
+        setTimeout(() => {
+          alertBox.classList.add('hidden');
+          alertBox.classList.remove('animate-fade-in-up');
+        }, 3000);
+      });
+    })();
+  </script>
+</body>
+</html>
+```
